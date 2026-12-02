@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffd6e7">
+<meta name="description" content="A little birthday surprise made with love.">
+<title>Happy Birthday, Bestie! 🎂</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--pink:#ff8fbd;--deep:#e94f91;--cream:#fff8f4;--ink:#70465f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,system-ui,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.floaty{position:absolute;bottom:-50px;opacity:.7;animation:rise linear infinite;font-size:clamp(18px,4vw,30px)}
+@keyframes rise{to{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+.wrap{position:relative;z-index:1;width:min(920px,92%);margin:auto}
+header{text-align:center;padding:28px 0 10px}.tiny{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:#b66b91;font-weight:900}
+.hero{min-height:85vh;display:grid;place-items:center;text-align:center;padding:30px 0 55px}
+.hero-card{width:min(680px,100%);padding:clamp(24px,6vw,55px) clamp(18px,5vw,48px);border:3px solid #fff;background:linear-gradient(145deg,#fff,#fff0f6);border-radius:34px;box-shadow:0 18px 55px #d77ca52a;position:relative}
+.hero-card:before,.hero-card:after{content:"";position:absolute;width:78px;height:78px;border-radius:50%;background:#ffe1ed;z-index:-1}
+.hero-card:before{top:-20px;left:-20px}.hero-card:after{bottom:-18px;right:-18px;background:#e9e0ff}
+.mascot{font-size:clamp(65px,14vw,105px);display:inline-block;animation:bob 2.5s ease-in-out infinite;filter:drop-shadow(0 8px 4px #e7a6c566)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+h1{font-family:"Baloo 2",cursive;font-size:clamp(2.7rem,9vw,5.3rem);line-height:.98;color:var(--deep);margin:12px 0}
+.name{color:#9b67c5;text-decoration:underline;text-decoration-style:wavy;text-underline-offset:6px}
+.subtitle{font-size:clamp(1rem,3.4vw,1.25rem);line-height:1.7;max-width:520px;margin:14px auto 25px}
+.btn{border:0;border-radius:999px;padding:14px 23px;font-weight:900;color:white;background:linear-gradient(100deg,#ff83b4,#bd91e9);box-shadow:0 7px 0 #d96f9d;transition:.2s;display:inline-block}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 0 #d96f9d}.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #d96f9d}
+.music{position:fixed;right:14px;top:14px;z-index:5;border:2px solid white;border-radius:999px;background:#fff0f7;color:#9c4e78;padding:10px 14px;font-weight:900;box-shadow:0 5px 18px #b86c8a22}
+section{padding:48px 0;text-align:center}h2{font:800 clamp(2rem,6vw,3.2rem)/1.1 "Baloo 2",cursive;color:#d95d98;margin:0 0 14px}
+.lead{max-width:610px;margin:0 auto 25px;line-height:1.7}
+.letter{background:#fff;border:2px dashed #f3a9c9;border-radius:26px;padding:clamp(22px,5vw,38px);max-width:700px;margin:auto;box-shadow:0 12px 35px #d77ca51c;text-align:left;line-height:1.9}
+.hello{font:800 1.5rem "Baloo 2",cursive;color:#c75b91}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;max-width:720px;margin:25px auto}
+.photo{aspect-ratio:1;border:3px solid white;border-radius:20px;background:linear-gradient(145deg,#ffe1ed,#e9e0ff);box-shadow:0 8px 20px #a76b8c20;display:grid;place-items:center;overflow:hidden;font-size:2.5rem;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover}.photo small{position:absolute;bottom:8px;background:#ffffffdf;border-radius:20px;padding:4px 8px;font-size:.68rem;color:#80536d}
+.surprise-box{max-width:650px;margin:auto;background:#fff0f7;border-radius:28px;padding:30px 20px;border:2px solid #fff;box-shadow:0 12px 35px #d77ca51c}
+.gift{font-size:5rem;display:block;animation:wobble 2s infinite}@keyframes wobble{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) scale(1.06)}}
+#secret{display:none;margin:20px auto 0;max-width:480px;background:#fff;border-radius:20px;padding:20px;line-height:1.8;animation:pop .4s ease}
+#secret.show{display:block}@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+footer{text-align:center;padding:35px 0 50px;color:#a87994;font-weight:800}.heart{color:#ed679e}
+.confetti{position:fixed;top:-20px;z-index:10;pointer-events:none;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:560px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery .photo:last-child{grid-column:span 2;aspect-ratio:2/1}.music{top:9px;right:9px;font-size:.8rem;padding:8px 11px}.hero{min-height:82vh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<button class="music" id="musicBtn" type="button">🎵 Play birthday tune</button>
+<main class="wrap">
+<header><div class="tiny">a little website made just for you ✨</div></header>
+<section class="hero">
+<div class="hero-card">
+<div class="mascot" aria-hidden="true">🐻🎀</div><div class="tiny">today is all about you</div>
+<h1>Happy Birthday,<br><span class="name" id="friendName">Bestie</span>!</h1>
+<p class="subtitle">Sending you the biggest hugs, the sweetest wishes, and a whole sky full of happiness. You deserve it all! 💗</p>
+<button class="btn" id="startBtn">Open your little surprise 💌</button>
+</div></section>
+<section id="message">
+<h2>A note from me to you 💌</h2><p class="lead">Some people make ordinary days feel special. You're one of those people, and I'm so lucky to have you in my life.</p>
+<div class="letter"><div class="hello">Dear bestie, 🧸</div>
+<p>Happy Birthday to one of my favourite humans! I hope this new year of your life brings you endless smiles, beautiful opportunities, peaceful days, and all the little things your heart wishes for.</p>
+<p>Thank you for being you — for the laughs, the memories, the silly moments, and for making life brighter. No matter how busy life gets, I hope you always remember how special you are to me.</p>
+<p>Keep shining, keep smiling, and never stop being your wonderful self. Today and always, I'm cheering for you! 💕</p>
+<p class="hello">Lots of love,<br><span id="senderName">Your bestie</span> 💗</p></div></section>
+<section id="memories">
+<h2>Our little memory corner 📸</h2><p class="lead">Add your favourite photos by replacing the sample files in this folder. Your memories deserve a place here!</p>
+<div class="gallery">
+<div class="photo"><img src="photo1.jpg" alt="Memory 1" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','🌷<small>photo1.jpg goes here</small>')"></div>
+<div class="photo"><img src="photo2.jpg" alt="Memory 2" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','🦋<small>photo2.jpg goes here</small>')"></div>
+<div class="photo"><img src="photo3.jpg" alt="Memory 3" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','🍓<small>photo3.jpg goes here</small>')"></div>
+</div></section>
+<section><h2>One more surprise! 🎁</h2><div class="surprise-box">
+<span class="gift" aria-hidden="true">🎁</span><p class="lead">There's a tiny birthday message hidden inside this gift. Tap to open it!</p>
+<button class="btn" id="giftBtn">Open my gift ✨</button>
+<div id="secret">🌟 Surprise! 🌟<br>Here's a reminder that you are loved, appreciated, and capable of amazing things. I hope your birthday is as lovely as your heart. Never forget: you've got a friend cheering for you, always! 💖</div>
+</div></section>
+<footer>Made with <span class="heart">♥</span>, hugs & a little bit of magic ✨</footer>
+</main>
+<script>
+// PERSONALIZE THESE TWO VALUES before sharing your site.
+const FRIEND_NAME = "Dhruvishaba";
+const YOUR_NAME = "Your bestie";
+document.getElementById("friendName").textContent=FRIEND_NAME;
+document.getElementById("senderName").textContent=YOUR_NAME;
+
+const sky=document.getElementById("sky"), floaties=["💗","💕","✨","🌸","⭐","🦋"];
+for(let i=0;i<18;i++){const el=document.createElement("span");el.className="floaty";el.textContent=floaties[i%floaties.length];el.style.left=Math.random()*100+"%";el.style.animationDuration=(9+Math.random()*12)+"s";el.style.animationDelay=(-Math.random()*18)+"s";sky.appendChild(el)}
+function celebrate(){const bits=["💖","🎉","✨","🌸","🎀","⭐"];for(let i=0;i<65;i++){const el=document.createElement("span");el.className="confetti";el.textContent=bits[Math.floor(Math.random()*bits.length)];el.style.left=Math.random()*100+"vw";el.style.fontSize=(14+Math.random()*20)+"px";el.style.animationDuration=(2+Math.random()*2)+"s";document.body.appendChild(el);setTimeout(()=>el.remove(),4500)}}
+document.getElementById("startBtn").addEventListener("click",()=>{celebrate();document.getElementById("message").scrollIntoView({behavior:"smooth"})});
+document.getElementById("giftBtn").addEventListener("click",()=>{document.getElementById("secret").classList.toggle("show");celebrate()});
+
+// Original little birthday melody generated in the browser: no MP3 or external music file needed.
+let audioContext=null, melodyTimer=null, noteIndex=0;
+const notes=[523.25,523.25,587.33,523.25,698.46,659.25,523.25,523.25,587.33,523.25,783.99,698.46,523.25,523.25,1046.5,880,698.46,659.25,587.33,932.33,932.33,880,698.46,783.99,698.46];
+function playNote(freq){if(!audioContext)return;const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type="sine";osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.12,audioContext.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.34);osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+.36)}
+const musicBtn=document.getElementById("musicBtn");
+musicBtn.addEventListener("click",async()=>{
+ if(melodyTimer){clearInterval(melodyTimer);melodyTimer=null;musicBtn.textContent="🎵 Play birthday tune";return}
+ try{audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();await audioContext.resume();playNote(notes[noteIndex++%notes.length]);melodyTimer=setInterval(()=>playNote(notes[noteIndex++%notes.length]),390);musicBtn.textContent="⏸ Pause music"}
+ catch(e){musicBtn.textContent="Music unavailable"}
+});
+</script>
+</body></html>
